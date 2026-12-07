@@ -19,6 +19,21 @@
 #   code: "https://github.com/something/megis"
 #   doi: "10.1145/XXXXXXX.YYYYYYY"
 - year: 2026
+  title: "In-Storage Heterogeneous Acceleration For Scalable Long-Read Mapping"
+  authors: "Stefano Mercogliano, Kangqi Chen, Can Firtina, Taha Shahroodi, <a href='https://hybol1993.github.io/'><u>Haiyu Mao</u></a>, Mohammad Sadrosadati, Alessandro Cilardo, and Onur Mutlu"
+  venue: IEEE TC 2026
+  type: journal
+  pdf: "https://hybol1993.github.io/assets/pdf/mendel.pdf"
+  doi: 10.1109/TC.2026.3733176
+  bibtex: "@article{Mercogliano_2026, title={In-Storage Heterogeneous Acceleration For Scalable Long-Read Mapping}, url={http://dx.doi.org/10.1109/TC.2026.3733176}, DOI={10.1109/TC.2026.3733176}, journal={IEEE Transactions on Computers}, publisher={IEEE}, author={Mercogliano, Stefano and Chen, Kangqi and Firtina, Can and Shahroodi, Taha and Mao, Haiyu and Sadrosadati, Mohammad and Cilardo, Alessandro and Mutlu, Onur}, year={2026}, month=dec, volume={75}, number={12}, pages={4405–4418} }"
+  abstract: "Near-data processing accelerates data-intensive applications by moving computation closer to data, reducing data movement overhead and improving performance and efficiency. This paradigm is particularly promising in genome analysis, where read mapping, a critical step for aligning DNA sequences to reference genomes, poses substantial challenges due to the sheer volume and complexity of the data. Traditional software solutions and high-performance computing (HPC) clusters struggle with the rapid growth of genomic datasets, while specialized hardware accelerators remain limited by data movement. In this paper, we present Mendel, a heterogeneous near-storage architecture for end-to-end long-read mapping that combines storage-side, memory-side, and FPGA-based acceleration within an SSD-centered design. Mendel features a superscalar chunk-based pipeline and a chunk-aware filtering heuristic, specifically designed to handle long DNA sequences. Under our modeling-, simulation-, and synthesis-based evaluation, Mendel outperforms the long-read hardware mapper Darwin by up to 2.97× in performance and 17.97× in energy efficiency. Compared with Darwin enhanced with GenStore-style in-storage filtering, Mendel also provides higher projected performance and lower projected energy consumption in our evaluated setting."
+  keywords:
+  - Genome Analysis
+  - In-Storage Computing (ISC)
+  - Processing-in-Memory (PIM)
+  - FPGA Acceleration
+
+- year: 2026
   title: "SAGe: A Lightweight Algorithm-Architecture Co-Design for Mitigating the Data Preparation Bottleneck in Large-Scale Genome Sequence Analysis"
   authors: "Nika Mansouri Ghiasi, Talu Güloglu, Harun Mustafa, Can Firtina, Konstantina Koliogeorgi, Konstantinos Kanellopoulos, <a href='https://hybol1993.github.io/'><u>Haiyu Mao</u></a>, Rakesh Nadig, Mohammad Sadrosadati, Jisung Park, and Onur Mutlu"
   venue: HPCA 2026
