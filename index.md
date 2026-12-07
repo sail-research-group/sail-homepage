@@ -20,6 +20,11 @@ title: SAIL
      | where_exp: "file", "file.name != 'static.jpg'"
      | sort: "name"
      | reverse %}
+{% assign gallery_last_filename = '20261101.png' %}
+{% assign gallery_last = gallery_files | where: "name", gallery_last_filename %}
+{% assign gallery_files = gallery_files
+     | where_exp: "file", "file.name != gallery_last_filename"
+     | concat: gallery_last %}
 
 <div class="sail-gallery">
   <div class="sail-gallery-static">
@@ -60,7 +65,7 @@ title: SAIL
     }
 
     if (images.length > 0) {
-      // already showing images[0] (newest) via the HTML src
+      // The HTML src already shows images[0].
       setInterval(showNextImage, 2000);
     }
   })();

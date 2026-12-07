@@ -91,16 +91,52 @@ def hyperlink_names(text: str, name_url: Dict[str, str]) -> str:
 
 
 def process_publications(repo_root: Path, name_map: Dict[str, str]) -> None:
-    """Strip existing HTML from publications.yml then re-inject name hyperlinks."""
+    """Refresh hyperlinks in publication author strings without reformatting the file."""
     publications_path = repo_root / "_data" / "publications.yml"
 
     if not publications_path.exists():
         raise FileNotFoundError(f"publications.yml not found: {publications_path}")
 
-    original_text = publications_path.read_text(encoding="utf-8")
-    cleaned = strip_html_tags(original_text)
-    updated = hyperlink_names(cleaned, name_map)
-    publications_path.write_text(updated, encoding="utf-8")
+    original_text = publications_path.read_bytes().decode("utf-8")
+    document = yaml.compose(original_text, Loader=yaml.SafeLoader)
+    if not isinstance(document, yaml.SequenceNode):
+        return
+
+    replacements = {}
+    for publication in document.value:
+        if not isinstance(publication, yaml.MappingNode):
+            continue
+        for key, value in publication.value:
+            if key.value != "authors" or not isinstance(value, yaml.ScalarNode):
+                continue
+            if value.tag != "tag:yaml.org,2002:str":
+                continue
+
+            start, end = value.start_mark.index, value.end_mark.index
+            source = original_text[start:end]
+            # An aliased scalar can also be used outside the authors field.
+            if start < key.end_mark.index or source.startswith(("&", "!")):
+                continue
+
+            linked = hyperlink_names(strip_html_tags(value.value), name_map)
+            if linked == value.value:
+                continue
+            replacement = yaml.safe_dump(
+                linked, default_style='"', allow_unicode=True, width=float("inf")
+            ).rstrip("\n")
+            if value.style in ("|", ">"):
+                # Keep any comment on the block header and its final line breaks.
+                comment = re.search(r"[ \t]+#.*", source.splitlines()[0])
+                if comment:
+                    replacement += comment.group()
+                replacement += source[len(source.rstrip("\r\n")):]
+            replacements[start, end] = replacement
+
+    if replacements:
+        updated = original_text
+        for (start, end), replacement in sorted(replacements.items(), reverse=True):
+            updated = updated[:start] + replacement + updated[end:]
+        publications_path.write_bytes(updated.encode("utf-8"))
 
 
 # ---------------------------------------------------------------------------
