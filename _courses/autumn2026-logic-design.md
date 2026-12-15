@@ -3,6 +3,8 @@ title: "Logic Circuit Design"
 code: "6CCE3LOD"
 semester: "Autumn 2026"
 level: "Undergraduate"
+awards:
+  - "Recognised in the 2026 student module evaluations as the second-best undergraduate module"
 description: "From sequential logic and finite state machines to Verilog, circuit timing and verification, with practical FPGA design using Vivado and the Basys 3 board."
 
 staff:

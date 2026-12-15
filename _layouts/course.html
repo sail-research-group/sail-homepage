@@ -12,6 +12,13 @@ layout: default
     {%- if page.description %}
       <p class="lead">{{ page.description }}</p>
     {%- endif %}
+    {%- if page.awards %}
+      <ul class="course-awards">
+        {%- for a in page.awards %}
+        <li class="course-award"><span class="course-award-icon" aria-hidden="true">🏆</span> {{ a }}</li>
+        {%- endfor %}
+      </ul>
+    {%- endif %}
   </div>
 
   <!-- Staff -->

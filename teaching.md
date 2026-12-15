@@ -25,6 +25,13 @@ We are a strong advocate for free and open sharing of teaching and research arti
           {%- endif -%}
           <div class="course-card-content">
             <h3 class="course-card-title">{{ c.title }}{%- if c.code %} ({{ c.code }}){% endif %} - {{ c.level }}</h3>
+            {%- if c.awards -%}
+              <ul class="course-awards course-card-awards">
+                {%- for a in c.awards -%}
+                  <li class="course-award"><span class="course-award-icon" aria-hidden="true">🏆</span> {{ a }}</li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
             {%- if c.description -%}
               <p class="course-card-desc">{{ c.description }}</p>
             {%- endif -%}

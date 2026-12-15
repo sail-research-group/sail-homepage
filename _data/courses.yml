@@ -1,5 +1,6 @@
 # Each entry: semester, title, code (optional), level, url (leave blank until course page exists), image (optional thumbnail)
 # Highlights: optional array of tags to display (slides, project, tools, videos)
+# Awards: optional array of short award labels, shown as gold pills on the card
 
 - semester: "Autumn 2026"
   title: "Logic Circuit Design"
@@ -7,6 +8,8 @@
   level: "Undergraduate"
   url: "/teaching/autumn2026-logic-design/"
   image: "/assets/img/course-thumbnails/logic-circuit-design.png"
+  awards:
+    - "2nd best UG module (2026 student evaluations)"
   description: "This module explores how digital circuits store information, change state and operate reliably. The Part 2 materials cover sequential logic, finite state machines, Verilog, timing and verification. In the FPGA labs, students use Vivado and the Basys 3 board to implement a memory lock and a Morse-code sequence detector for The Digital Dungeon coursework."
   highlights:
     - slides

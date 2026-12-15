@@ -1687,6 +1687,15 @@ h1 {
 
 /* ── Course detail page ───────────────────── */
 .course-page .course-hero { margin-bottom: 2rem; }
+.course-awards { list-style: none; padding: 0; margin: 0.9rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.course-award {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.35rem 0.8rem; border-radius: 999px;
+  background: #fff7e0; border: 1px solid #f0d48a; color: #6b4e00;
+  font-size: 0.9rem; font-weight: 600;
+}
+.course-card-awards { margin: 0 0 0.75rem; }
+.course-card-awards .course-award { font-size: 0.8rem; padding: 0.25rem 0.7rem; }
 
 .course-section {
   margin-top: 2.5rem;
